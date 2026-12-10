@@ -1,0 +1,5 @@
+# Release QA, local only
+
+The blind workbook input is reconstructed from 11 allowlisted operating sheets. The `CONTROL TOTALS` sheet is not part of that upload, is never persisted in the import tables, and is opened only by the offline comparison script. Taken together, the operating sheets supply 24 actual and 24 budget rows, nine forecast drivers, five receivables and four payables, three months of direct cash inputs, five scenario assumptions, and four products. The supplied answer key only covers monthly income figures, total AR/AP, and the minimum cash policy; the app's other computed figures are not implied by that 18/18 comparison.
+
+The release has an automated Python financial/import suite and local HTTP/DB integration tests. Browser smoke covers workbook staging, separate review, fresh login persistence, source drill-down, a calculated scenario, CSV/XLSX/PDF downloads, Arabic RTL and mobile layout. See README for setup. These results do not replace a live tenant, independent security testing, or finance/accounting sign-off.
